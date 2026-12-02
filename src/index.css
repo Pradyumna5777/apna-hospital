@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════
+   THEME CONFIGURATION (Tailwind v4)
+   ══════════════════════════════════════════════════════════ */
+@theme {
+  /* Brand Colors extracted from the Apna Hospital banner */
+  --color-brand-blue: #1e3a8a;
+  --color-brand-red: #dc2626;
+  --color-brand-green: #166534;
+  
+  /* Fonts */
+  --font-sans: "Josefin Sans", system-ui, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BASE STYLES
+   ══════════════════════════════════════════════════════════ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans overflow-x-hidden;
+    letter-spacing: 0.01em;
+  }
+
+  /* Headings use the primary geometric font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Dedicated class for Hindi/Devanagari script */
+  .hindi {
+    font-family: var(--font-hindi);
+    letter-spacing: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CUSTOM COMPONENTS / UTILITIES
+   ══════════════════════════════════════════════════════════ */
+@utility container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+@utility section-padding {
+  @apply py-16 md:py-24;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLLBAR & SELECTION
+   ══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a; /* Brand Blue */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e40af;
+}
+
+::selection {
+  background: #dc2626; /* Brand Red */
+  color: white;
+}
