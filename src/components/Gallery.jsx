@@ -3,14 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaPlay, FaTimes, FaChevronLeft, FaChevronRight, FaCamera } from 'react-icons/fa';
 
 // ── Gallery Data ──
-// Replace these paths with your actual hospital images and videos
 const galleryItems = [
-  { id: 1, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.02 PM (1).jpeg', category: 'Facility', title: 'Hospital Pharmacy' },
-  { id: 2, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.02 PM.jpeg', category: 'Facility', title: 'Hospital Lift' },
-//   { id: 3, type: 'video', src: '/videos/hospital-tour.mp4', thumbnail: '/images/gallery/tour-thumb.jpg', category: 'Tour', title: 'Hospital Tour' },
+    { id: 1, type: 'image', src: '/images/new.jpeg', category: 'Facility', title: 'Reception' },
+  { id: 2, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.02 PM (1).jpeg', category: 'Facility', title: 'Hospital Pharmacy' },
+  { id: 3, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.02 PM.jpeg', category: 'Facility', title: 'Hospital Lift' },
   { id: 4, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.03 PM.jpeg', category: 'Facility', title: 'Hospital Pharmacy' },
   { id: 5, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.04 PM (1).jpeg', category: 'Facility', title: 'Patient Room' },
-//   { id: 6, type: 'video', src: '/videos/patient-testimonial.mp4', thumbnail: '/images/gallery/testimonial-thumb.jpg', category: 'Tour', title: 'Patient Testimonial' },
   { id: 7, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.04 PM.jpeg', category: 'Facility', title: 'NICU' },
   { id: 8, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.05 PM.jpeg', category: 'Facility', title: 'Normal Delivery Room' },
   { id: 9, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.06 PM (1).jpeg', category: 'Team', title: 'Consultating Staff' },
@@ -35,12 +33,10 @@ export default function Gallery() {
   const [filter, setFilter] = useState('All');
   const [selectedMedia, setSelectedMedia] = useState(null);
 
-  // Filter items based on selected category
   const filteredItems = filter === 'All' 
     ? galleryItems 
     : galleryItems.filter(item => item.category === filter);
 
-  // Navigation for lightbox
   const handleNext = (e) => {
     e.stopPropagation();
     const currentIndex = filteredItems.findIndex(i => i.id === selectedMedia.id);
@@ -117,19 +113,23 @@ export default function Gallery() {
                   loading="lazy"
                 />
                 
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                  <p className="text-white font-bold text-lg translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                {/* 
+                  FIXED OVERLAY: 
+                  - On mobile (default): Always visible (opacity-100)
+                  - On desktop (lg): Hidden (opacity-0) and shows on hover (lg:group-hover:opacity-100)
+                */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  <p className="text-white font-bold text-lg lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300">
                     {item.title}
                   </p>
-                  <p className="text-white/70 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                  <p className="text-white/70 text-sm lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300 delay-75">
                     {item.category}
                   </p>
                 </div>
 
                 {/* Video Play Icon */}
                 {item.type === 'video' && (
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/40 group-hover:scale-110 group-hover:bg-brand-red transition-all duration-300">
                       <FaPlay className="ml-1" />
                     </div>
