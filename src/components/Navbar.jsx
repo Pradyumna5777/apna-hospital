@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes, FaPhoneAlt, FaChevronRight } from 'react-icons/fa';
+import { FaBars, FaTimes, FaPhoneAlt, FaChevronRight, FaHospital } from 'react-icons/fa';
 import { Link } from 'react-scroll';
 
 const navItems = [
@@ -8,6 +8,7 @@ const navItems = [
   { name: 'Services', to: 'services' },
   { name: 'About Doctor', to: 'about' },
   { name: 'Timings', to: 'timings' },
+  { name: 'Gallery', to: 'gallery' },
   { name: 'Contact', to: 'contact' },
 ];
 
@@ -118,20 +119,46 @@ export default function Navbar() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-white z-50 lg:hidden shadow-2xl flex flex-col"
+              className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-50 lg:hidden shadow-2xl flex flex-col"
             >
-              {/* Panel Header with Cross Button */}
-              <div className="flex items-center justify-between p-6 border-b border-slate-100 mt-16">
-                <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">Menu</span>
+              {/* 🌟 Top Header with Background Image 🌟 */}
+              <div className="relative h-48 w-full shrink-0 overflow-hidden">
+                {/* Background Image */}
+                <img 
+                  src="/images/bg.png" 
+                  alt="Apna Hospital" 
+                  className="absolute inset-0 w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.parentElement.classList.add('bg-brand-blue');
+                  }}
+                />
                 
-                {/* The Cross (Close) Button */}
-                <button 
-                  onClick={() => setIsOpen(false)}
-                  className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-brand-red hover:text-white transition-colors duration-300"
-                  aria-label="Close menu"
-                >
-                  <FaTimes className="text-lg" />
-                </button>
+                {/* Gradient Overlay for readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-blue via-brand-blue/60 to-transparent" />
+
+                {/* Header Content (Logo & Title) */}
+                <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                       <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white">
+                         <FaHospital className="text-sm" />
+                       </div>
+                       <p className="text-[10px] font-bold text-white/80 tracking-widest uppercase">Welcome to</p>
+                    </div>
+                    <h2 className="text-2xl font-extrabold text-white leading-tight">Apna Hospital</h2>
+                    <p className="text-xs text-white/90 hindi mt-0.5">आपका विश्वास, हमरा वादा</p>
+                  </div>
+                  
+                  {/* Cross (Close) Button */}
+                  <button 
+                    onClick={() => setIsOpen(false)}
+                    className="w-9 h-9 mb-1 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-brand-red transition-colors duration-300 border border-white/30"
+                    aria-label="Close menu"
+                  >
+                    <FaTimes className="text-sm" />
+                  </button>
+                </div>
               </div>
 
               {/* Nav Links */}
@@ -163,7 +190,7 @@ export default function Navbar() {
                   <FaPhoneAlt /> Call: 9931677685
                 </a>
                 <p className="text-center text-xs text-slate-500 mt-4 font-medium">
-                  Apna Hospital · Siwan
+                  Care · Trust · Happiness
                 </p>
               </div>
             </motion.div>
