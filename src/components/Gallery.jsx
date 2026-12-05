@@ -13,6 +13,46 @@ const galleryItems = [
   { id: 8, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.05 PM.jpeg', category: 'Facility', title: 'Normal Delivery Room' },
   { id: 9, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.06 PM (1).jpeg', category: 'Team', title: 'Consultating Staff' },
   { id: 10, type: 'image', src: '/images/WhatsApp Image 2026-12-01 at 12.35.06 PM.jpeg', category: 'Facility', title: 'Apna Hospital' },
+   { 
+    id: 11, 
+    type: 'video', 
+    src: '/images/vid5.mp4', // <-- Put your actual video file in public/videos/
+    thumbnail: '/images/img1.jpeg', // <-- The NICU image acts as the cover
+    category: 'Facility', 
+    title: '' 
+  },
+   { 
+    id: 12, 
+    type: 'video', 
+    src: '/images/vid2.mp4', // <-- Put your actual video file in public/videos/
+    thumbnail: '/images/img4.jpeg', // <-- The NICU image acts as the cover
+    category: 'Facility', 
+    title: '' 
+  },
+   { 
+    id: 13, 
+    type: 'video', 
+    src: '/images/vid3.mp4', // <-- Put your actual video file in public/videos/
+    thumbnail: '/images/img3.jpeg', // <-- The NICU image acts as the cover
+    category: 'Facility', 
+    title: '' 
+  },
+   { 
+    id: 14, 
+    type: 'video', 
+    src: '/images/vid4.mp4', // <-- Put your actual video file in public/videos/
+    thumbnail: '/images/img2.jpeg', // <-- The NICU image acts as the cover
+    category: 'Facility', 
+    title: '' 
+  },
+   { 
+    id: 15, 
+    type: 'video', 
+    src: '/images/vid1.mp4', // <-- Put your actual video file in public/videos/
+    thumbnail: '/images/img5.jpeg', // <-- The NICU image acts as the cover
+    category: 'Facility', 
+    title: '' 
+  },
 ];
 
 const categories = ['All', 'Facility', 'Team', 'Tour'];

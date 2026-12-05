@@ -60,7 +60,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="home" smooth={true} className="flex items-center gap-3 cursor-pointer z-50">
             <img 
-              src="/images/logo.png" 
+              src="/images/newlogo.jpeg" 
               alt="Apna Hospital Logo" 
               className="h-12 w-auto object-contain" 
               onError={(e) => e.target.src = 'https://ui-avatars.com/api/?name=AH&background=1e3a8a&color=fff'} 

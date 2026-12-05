@@ -25,7 +25,7 @@ export default function Footer() {
               <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center shadow-lg shadow-brand-blue/20">
                 {/* Fallback to AH if logo is missing, otherwise shows your logo */}
                 <img 
-                  src="/images/logo.png" 
+                  src="/images/newlogo.jpeg" 
                   alt="Apna Hospital" 
                   className="w-10 h-10 object-contain"
                   onError={(e) => {
